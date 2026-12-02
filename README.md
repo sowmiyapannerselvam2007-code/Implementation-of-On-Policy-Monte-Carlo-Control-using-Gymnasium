@@ -25,17 +25,27 @@ The objective of this experiment is to:
 ---
 
 ## Software Requirements
-
-```bash
-pip install gymnasium numpy matplotlib
-```
-
----
+Python 3.x
+Gymnasium library
+NumPy library
+Matplotlib library
+Jupyter Notebook / Google Colab / VS Code
 
 ## Environment Description
 
-
-
+The FrozenLake environment is a 4 × 4 grid containing:
+1. Start (S): Initial position of the agent.
+2. Frozen (F): Safe tiles where the agent can move.
+3. Hole (H): Dangerous tiles that end the episode.
+4. Goal (G): Destination where the agent receives a reward of +1.
+- Grid size: 4 × 4
+- Number of states: 16
+- Number of actions: 4 (Left, Down, Right, Up)
+- Start state: S
+- Goal state: G
+- Holes: H
+- Reward: +1 for reaching the goal, 0 otherwise.
+- is_slippery=False: The agent moves in the intended direction.
 
 
 
@@ -330,4 +340,5 @@ Monte Carlo Control was implemented successfully using the Gymnasium FrozenLake 
 
 ## Inference
 The agent learns the best actions from episode returns and improves its policy to reach the goal.
+One important correction: Your code uses an incremental constant-alpha Monte Carlo update, rather than the standard sample-average update. You can describe it as Monte Carlo Control with incremental Q-value updates.
 
